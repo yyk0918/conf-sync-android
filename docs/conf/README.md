@@ -1,0 +1,49 @@
+# 녹음 올리기 (conf 판) — 안내
+
+Round Sync(GPLv3)를 바탕으로, 휴대폰 녹음 파일을 회의록 포털 계정 폴더로 올리는 용도에 맞춘 판입니다.
+원본 코드는 가능한 한 그대로 두고, 바꾼 것은 `conf` 빌드 종류(flavor)와 별도 파일에 모았습니다.
+라이선스와 원저작자 표기는 `LICENSE`, `NOTICE.md`를 보세요.
+
+## 원본과 다른 점
+
+| 항목 | 내용 | 위치 |
+|---|---|---|
+| 앱 이름·아이콘 | "녹음 올리기", 남색 아이콘(소리 막대 + 동기화 화살표) | `app/src/conf/res/` (아이콘 원본 `docs/conf/icon.svg`) |
+| 패키지 ID | `kr.co.aiportal.confsync` (원본 Round Sync와 같이 설치 가능) | `app/conf.gradle` |
+| 한국어 | 주요 화면(메뉴, 저장소 목록, 파일 목록, 작업, 설정 첫 화면)만 번역, 나머지는 영어 | `app/src/conf/res/values-ko/strings.xml` |
+| 새 작업 기본값 | "복사: 휴대폰 → 저장소" (원본은 "동기화") | `app/conf.gradle`, `ConfDefaults.kt` |
+| 동기화 경고 | 동기화 방향을 고르면 "받을 곳에만 있는 파일을 지운다"는 경고를 설명 아래 표시 | `ConfDefaults.kt` |
+| 포털 주소 미리 입력 | WebDAV 저장소를 새로 만들 때 주소 칸을 채움(빌드 때 값을 줄 때만) | `ConfDefaults.kt` |
+
+원본 기능과 메뉴는 그대로이며, 이 판에서 메뉴를 새로 추가하지 않았습니다.
+
+## 빌드
+
+필요한 것: JDK 17, Go(버전은 `gradle.properties`의 goVersion), Android SDK + NDK(ndkVersion).
+
+```bash
+# 시험용(디버그) APK
+./gradlew assembleConfDebug
+# 결과: app/build/outputs/apk/conf/debug/*-conf-universal-debug.apk
+```
+
+포털 WebDAV 주소를 미리 넣으려면 빌드할 때만 값을 줍니다(저장소에 적지 않습니다).
+
+```bash
+CONF_PORTAL_WEBDAV_URL="https://example.com/dav/" ./gradlew assembleConfDebug
+```
+
+GitHub Actions(`conf edition build`)는 PR과 master에 올라온 커밋마다 시험·lint·디버그 APK를 만듭니다.
+주소는 저장소 설정의 Actions 변수 `CONF_PORTAL_WEBDAV_URL`에서 읽습니다. APK는 실행 결과의 Artifacts에서 내려받습니다.
+
+정식 배포(release) APK는 서명 키가 필요합니다. 키는 저장소에 넣지 않고 따로 만들어 보관해야 하며, 아직 설정하지 않았습니다.
+
+## 원본 업데이트 받기
+
+```bash
+git remote add upstream https://github.com/newhinton/Round-Sync.git
+git fetch upstream
+git merge upstream/master   # 충돌은 대개 위 "수정한 원본 파일" 3개에서만 납니다
+```
+
+원본의 GitHub Actions(android, lint, translations, dependencies)는 이 저장소에서 꺼 두었습니다. 파일은 병합을 쉽게 하려고 그대로 둡니다.

@@ -208,3 +208,6 @@ dependencies {
     //Updates
     implementation 'com.github.Sharkaboi:AppUpdateChecker:v1.0.5'
 }
+
+// conf edition (fork-specific build settings)
+apply from: "conf.gradle"

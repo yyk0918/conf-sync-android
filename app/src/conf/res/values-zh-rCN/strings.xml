@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- conf edition: keep the app name the same in every language. -->
+<resources>
+    <string name="app_name" translatable="false">녹음 올리기</string>
+    <string name="app_short_name" translatable="false">녹음 올리기</string>
+</resources>

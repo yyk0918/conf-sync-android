@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- conf edition: upstream language list plus Korean. -->
+<resources>
+    <string-array name="locales">
+        <item>en-US</item>
+        <item>de-DE</item>
+        <item>zh-CN</item>
+        <item>ko-KR</item>
+    </string-array>
+</resources>

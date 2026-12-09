@@ -1,0 +1,47 @@
+// conf edition: meeting-notes portal uploader built on Round Sync.
+//
+// Everything specific to this fork lives here, in src/conf/ and in
+// src/main/java/kr/co/aiportal/confsync/, so upstream Round Sync changes can be
+// merged with few conflicts. app/build.gradle only has one line that applies
+// this file.
+//
+// Build-time settings (never commit real values):
+//   CONF_PORTAL_WEBDAV_URL  env var or -Pconf.portalWebdavUrl=...  WebDAV address
+//                           prefilled when a WebDAV remote is created. Empty = no prefill.
+
+def confPortalUrl = (project.findProperty('conf.portalWebdavUrl') ?: System.getenv('CONF_PORTAL_WEBDAV_URL') ?: '')
+        .toString().trim().replace('\\', '').replace('"', '')
+
+android {
+    defaultConfig {
+        // Upstream behaviour for the rs / oss flavors.
+        buildConfigField "boolean", "CONF_EDITION", "false"
+        buildConfigField "int", "CONF_DEFAULT_TASK_DIRECTION", "1"      // SyncDirectionObject.SYNC_LOCAL_TO_REMOTE
+        buildConfigField "String", "CONF_PORTAL_WEBDAV_URL", "\"\""
+    }
+
+    productFlavors {
+        conf {
+            dimension 'edition'
+            applicationId 'kr.co.aiportal.confsync'
+            versionNameSuffix '-conf.1'
+            buildConfigField "boolean", "CONF_EDITION", "true"
+            buildConfigField "int", "CONF_DEFAULT_TASK_DIRECTION", "3"  // SyncDirectionObject.COPY_LOCAL_TO_REMOTE
+            buildConfigField "String", "CONF_PORTAL_WEBDAV_URL", "\"${confPortalUrl}\""
+        }
+    }
+}
+
+// app/build.gradle builds VCP_AUTHORITY from the upstream applicationId.
+// Recompute it from the real applicationId so it matches the manifest
+// (${applicationId}.vcp) and does not clash with an installed Round Sync.
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        if (variant.flavorName != 'conf') {
+            return
+        }
+        variant.buildConfigFields.put("VCP_AUTHORITY", variant.applicationId.map { id ->
+            new com.android.build.api.variant.BuildConfigField("String", "\"" + id + ".vcp\"", "conf edition")
+        })
+    }
+}
