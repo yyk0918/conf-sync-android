@@ -1,5 +1,5 @@
 # conf edition build: tests, lint and a debug APK for phone testing.
-# Upstream Round Sync workflows are left untouched (and disabled in this repo).
+# Upstream Round Sync workflow files are left untouched to ease merges.
 name: conf edition build
 
 on:

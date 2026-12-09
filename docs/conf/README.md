@@ -46,4 +46,4 @@ git fetch upstream
 git merge upstream/master   # 충돌은 대개 위 "수정한 원본 파일" 3개에서만 납니다
 ```
 
-원본의 GitHub Actions(android, lint, translations, dependencies)는 이 저장소에서 꺼 두었습니다. 파일은 병합을 쉽게 하려고 그대로 둡니다.
+원본의 GitHub Actions 파일(android, lint, translations, dependencies)은 병합을 쉽게 하려고 그대로 둡니다. 이 판의 검사는 `conf edition build`이며, 원본 것은 저장소 Actions 화면에서 꺼 두는 것을 권합니다(dependencies는 외부 액션 tj-actions/changed-files를 씁니다).
