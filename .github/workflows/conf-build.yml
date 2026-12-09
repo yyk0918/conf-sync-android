@@ -40,10 +40,13 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: false
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # The runner image ships the Android SDK (ANDROID_HOME); only the NDK is added.
       - name: Install NDK
-        run: sdkmanager "ndk;${NDK_VERSION}"
+        run: |
+          SDKMANAGER="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | sort -V | tail -1)/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;${NDK_VERSION}" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
       - name: Unit tests and lint (conf)
         run: ./gradlew --no-daemon testConfDebugUnitTest lintConfDebug -x :rclone:buildAll
       - name: Build APK (conf, debug)
