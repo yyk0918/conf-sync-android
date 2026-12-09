@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conf_sync_delete_warning">주의: 동기화는 받을 곳에만 있는 파일을 지웁니다. 녹음 파일을 올리기만 하려면 \"복사: 휴대폰 → 저장소\"를 고르세요.</string>
+</resources>

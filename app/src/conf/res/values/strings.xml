@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- conf edition overrides. Upstream strings live in src/main/res. -->
+<resources>
+    <string name="app_name" translatable="false">녹음 올리기</string>
+    <string name="app_short_name" translatable="false">녹음 올리기</string>
+</resources>

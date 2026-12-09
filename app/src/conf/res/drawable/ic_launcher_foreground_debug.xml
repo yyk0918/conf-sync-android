@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- conf edition launcher foreground (108dp adaptive icon grid). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M40,50.0L40,58.0"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M47,45.0L47,63.0"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M54,41.0L54,67.0"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M61,45.0L61,63.0"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M68,50.0L68,58.0"/>
+    <path android:strokeColor="#9FBDE0" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M28.63,44.77A27,27 0 0,1 74.68,36.64"/>
+    <path android:fillColor="#9FBDE0" android:pathData="M78.73,41.47L78.70,33.27L70.66,40.02Z"/>
+    <path android:strokeColor="#9FBDE0" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M79.37,63.23A27,27 0 0,1 33.32,71.36"/>
+    <path android:fillColor="#9FBDE0" android:pathData="M29.27,66.53L29.30,74.73L37.34,67.98Z"/>
+</vector>

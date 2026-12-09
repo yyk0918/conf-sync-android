@@ -41,6 +41,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import java.util.Locale
+import kr.co.aiportal.confsync.ConfDefaults
 
 
 class DynamicRemoteConfigFragment(private val mProviderTitle: String, private val optionMap: HashMap<String, String>?) : Fragment() {
@@ -87,6 +88,9 @@ class DynamicRemoteConfigFragment(private val mProviderTitle: String, private va
             Log.e(this::class.java.simpleName, "Unknown Provider: $mProviderTitle")
             Toast.makeText(this.mContext, R.string.dynamic_config_unknown_error, Toast.LENGTH_LONG).show()
             requireActivity().finish()
+        }
+        if (!mIsEditTask) {
+            ConfDefaults.applyNewRemoteDefaults(mProvider?.name, mOptionMap)
         }
 
         this.mUseOauth = when (mProvider?.name) {

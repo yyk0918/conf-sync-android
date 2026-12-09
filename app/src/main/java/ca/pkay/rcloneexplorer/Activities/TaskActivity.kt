@@ -32,6 +32,7 @@ import ca.pkay.rcloneexplorer.SpinnerAdapters.FilterSpinnerAdapter
 import ca.pkay.rcloneexplorer.util.ActivityHelper
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import es.dmoral.toasty.Toasty
+import kr.co.aiportal.confsync.ConfDefaults
 import java.io.UnsupportedEncodingException
 import java.net.URLDecoder
 
@@ -491,7 +492,7 @@ class TaskActivity : AppCompatActivity(), FolderSelectorCallback{
 
             override fun onNothingSelected(adapterView: AdapterView<*>?) {}
         }
-        syncDirection.setSelection((((existingTask?.direction?.minus(1)) ?: 0)) )
+        syncDirection.setSelection((((existingTask?.direction?.minus(1)) ?: (ConfDefaults.newTaskDirection() - 1))) )
     }
 
     private fun updateSpinnerDescription(value: Int) {
@@ -508,6 +509,7 @@ class TaskActivity : AppCompatActivity(), FolderSelectorCallback{
             SyncDirectionObject.SYNC_BIDIRECTIONAL -> text =
                 getString(R.string.description_sync_direction_sync_bidirectional)
         }
+        ConfDefaults.syncDeleteWarning(this, value)?.let { text = text + "\n\n" + it }
         syncDescription.text = text
     }
 
