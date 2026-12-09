@@ -50,7 +50,7 @@
             android:entries="@array/proxy_protocols"
             android:entryValues="@array/proxy_protocols"
             android:key="@string/pref_key_proxy_protocol"
-            android:summary="Protocol: %s"
+            android:summary="@string/conf_pref_proxy_protocol_summary"
             android:title="@string/pref_proxy_protocol_dlg_title"
             app:dependency="@string/pref_key_use_proxy" />
 

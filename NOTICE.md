@@ -25,7 +25,7 @@ Round Sync authors.
 Added files (fork only):
 
 - `app/conf.gradle` – the `conf` flavor and its build settings
-- `app/src/conf/` – app name, launcher icon, Korean strings for the main screens
+- `app/src/conf/` – app name, launcher icon, Korean translation
 - `app/src/main/java/kr/co/aiportal/confsync/` – defaults used by the `conf` flavor
 - `app/src/main/res/values*/conf_strings.xml` – strings for those defaults
 - `.github/workflows/conf-build.yml` – CI build for the `conf` flavor
@@ -35,6 +35,10 @@ Modified upstream files (small hooks, no behaviour change for the `rs` and
 `oss` flavors):
 
 - `app/build.gradle` – applies `conf.gradle`
+- `app/src/main/res/layout/content_task.xml`,
+  `app/src/main/res/xml/settings_general_preferences.xml`,
+  `app/src/main/res/xml/settings_notification_preferences.xml` – hardcoded
+  text moved to string resources (same English wording) so it can be translated
 - `app/src/main/java/ca/pkay/rcloneexplorer/Activities/TaskActivity.kt` –
   default direction for a new task, warning text for sync directions
 - `app/src/main/java/ca/pkay/rcloneexplorer/RemoteConfig/DynamicRemoteConfigFragment.kt` –

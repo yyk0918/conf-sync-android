@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Strings used only by the conf edition helpers (kr.co.aiportal.confsync). -->
+<!--
+  Strings added by the conf edition fork (kr.co.aiportal.confsync).
+  The conf_task_* / conf_pref_* strings replace text that upstream hardcodes
+  in layouts, so it can be translated; English values keep upstream wording.
+-->
 <resources>
     <string name="conf_sync_delete_warning">Warning: sync deletes files on the destination that are missing on the source. To only upload, choose "Copy local to remote".</string>
+    <string name="conf_task_run_on_failure">Run on Failure</string>
+    <string name="conf_task_run_on_success">Run on Success</string>
+    <string name="conf_pref_notification_reports_title">Switch preference</string>
+    <string name="conf_pref_proxy_protocol_summary">Protocol: %s</string>
 </resources>
