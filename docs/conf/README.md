@@ -33,7 +33,7 @@ Round Sync(GPLv3)를 바탕으로, 휴대폰 녹음 파일을 회의록 포털 �
 CONF_PORTAL_WEBDAV_URL="https://example.com/dav/" ./gradlew assembleConfDebug
 ```
 
-GitHub Actions(`conf edition build`)는 PR과 master에 올라온 커밋마다 시험·lint·디버그 APK를 만듭니다.
+GitHub Actions(`conf edition build`)는 PR과 master에 올라온 커밋마다 시험·디버그 APK를 만듭니다.
 주소는 저장소 설정의 Actions 변수 `CONF_PORTAL_WEBDAV_URL`에서 읽습니다. APK는 실행 결과의 Artifacts에서 내려받습니다.
 
 정식 배포(release) APK는 서명 키가 필요합니다. 키는 저장소에 넣지 않고 따로 만들어 보관해야 하며, 아직 설정하지 않았습니다.
