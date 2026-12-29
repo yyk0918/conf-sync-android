@@ -198,7 +198,7 @@
     <string name="app_icon_made_by">앱 아이콘 제작:</string>
     <string name="from">출처:</string>
     <string name="intro_welcome_title">환영합니다!</string>
-    <string name="intro_welcome_description">AI 회의 싱크는 휴대폰의 녹음 파일을 회의록 포털 등 클라우드 저장소로 올리는 앱입니다. 오픈소스 앱 Round Sync(github.com/newhinton/Round-Sync)를 바탕으로 만들었습니다.</string>
+    <string name="intro_welcome_description">회의 Sync는 휴대폰의 녹음 파일을 회의록 포털 등 클라우드 저장소로 올리는 앱입니다. 오픈소스 앱 Round Sync(github.com/newhinton/Round-Sync)를 바탕으로 만들었습니다.</string>
     <string name="intro_storage_title">저장 공간 접근</string>
     <string name="intro_storage_description">이 앱은 rclone으로 파일을 옮기기 때문에 모든 파일에 접근할 권한이 필요합니다. 권한을 묻는 창이 나오면 허용해 주세요. 허용하지 않으면 앱이 제대로 동작하지 않습니다.</string>
     <string name="intro_community_title">오류 보고</string>
@@ -221,7 +221,7 @@
     <string name="open_notification_settings_button">열기</string>
     <string name="content_description_circle">원</string>
     <string name="loading">불러오는 중</string>
-    <string name="app_not_configured">AI 회의 싱크가 아직 설정되지 않았습니다</string>
+    <string name="app_not_configured">회의 Sync가 아직 설정되지 않았습니다</string>
     <string name="open_app_to_configure">먼저 앱을 열어 설정해 주세요</string>
     <string name="error_retrieving_files">파일을 불러오지 못했습니다</string>
     <string name="sync_service_notification_channel_description">동기화 백그라운드 서비스</string>
@@ -333,7 +333,7 @@
     <string name="virtual_content_provider_exception_error">지원용 정보: \n%1$s</string>
     <string name="virtual_content_provider_null_content">저장소나 폴더 내용을 불러오지 못했습니다. 자세한 내용은 기록 파일을 보세요.</string>
     <string name="virtual_content_provider_service_error">rclone 서비스에 연결하지 못했습니다. 앱을 강제 종료한 뒤 다시 시도하세요.</string>
-    <string name="virtual_content_provider_no_remotes">설정된 저장소가 없습니다. AI 회의 싱크를 열어 저장소를 추가하세요.</string>
+    <string name="virtual_content_provider_no_remotes">설정된 저장소가 없습니다. 회의 Sync를 열어 저장소를 추가하세요.</string>
     <string name="remote_properties_storage_usage">사용량</string>
     <string name="remote_properties_storage_stats">%1$s / %2$s 사용(%3$s 남음)</string>
     <string name="remote_properties_storage_used">%1$s 사용</string>
@@ -386,7 +386,7 @@
     <string name="sync_notification_elapsed">지난 시간: %14s</string>
     <string name="sync_notification_short">%2$s 중 %1$s, %3$s 남음</string>
     <string name="abi_not_supported_arm_downgrade">이 버전은 이 휴대폰과 맞지 않습니다. armeabi-v7a용 APK를 설치해 보세요.</string>
-    <string name="abi_not_supported">이 휴대폰은 이 버전의 AI 회의 싱크를 지원하지 않습니다.</string>
+    <string name="abi_not_supported">이 휴대폰은 이 버전의 회의 Sync를 지원하지 않습니다.</string>
     <string name="title_activity_trigger">예약 실행</string>
     <string name="enabled">켜짐</string>
     <string name="trigger_name">설명</string>
