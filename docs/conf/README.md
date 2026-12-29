@@ -40,7 +40,17 @@ CONF_PORTAL_WEBDAV_URL="https://example.com/dav/" ./gradlew assembleConfDebug
 GitHub Actions(`conf edition build`)는 PR과 master에 올라온 커밋마다 시험·디버그 APK를 만듭니다.
 주소는 저장소 설정의 Actions 변수 `CONF_PORTAL_WEBDAV_URL`에서 읽습니다. APK는 실행 결과의 Artifacts에서 내려받습니다.
 
-정식 배포(release) APK는 서명 키가 필요합니다. 키는 저장소에 넣지 않고 따로 만들어 보관해야 하며, 아직 설정하지 않았습니다.
+정식 배포(release) APK는 서명 없이 빌드한 뒤, 키를 보관한 곳에서 서명합니다. 키는 저장소와 GitHub에 넣지 않습니다.
+
+```bash
+./gradlew assembleConfRelease -Pconf.unsigned      # GitHub Actions 결과물: conf-arm64-release-unsigned-apk
+zipalign -p -f 4 unsigned.apk aligned.apk
+apksigner sign --ks <키 파일> --out conf-sync.apk aligned.apk
+apksigner verify --print-certs conf-sync.apk
+```
+
+늘 같은 키로 서명해야 새 버전을 덮어 설치할 수 있습니다. 키를 잃으면 사용자가 앱을 지우고 다시 깔아야 하므로 백업해 두세요.
+새 버전을 낼 때는 `versionCode`도 올립니다.
 
 ## 원본 업데이트 받기
 
