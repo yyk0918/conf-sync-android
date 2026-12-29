@@ -53,6 +53,16 @@ jobs:
         run: ./gradlew --no-daemon testConfDebugUnitTest -x :rclone:buildAll
       - name: Build APK (conf, debug)
         run: ./gradlew --no-daemon assembleConfDebug
+      # Release APK is left unsigned: the signing key is kept off GitHub.
+      - name: Build APK (conf, release, unsigned)
+        run: ./gradlew --no-daemon assembleConfRelease -Pconf.unsigned
+      - name: Upload APK (release, unsigned, arm64)
+        uses: actions/upload-artifact@v4
+        with:
+          name: conf-arm64-release-unsigned-apk
+          path: app/build/outputs/apk/conf/release/*-conf-arm64-v8a-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload APK (universal)
         uses: actions/upload-artifact@v4
         with:

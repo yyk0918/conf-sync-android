@@ -32,6 +32,12 @@ android {
     }
 }
 
+// -Pconf.unsigned: build the release APK without a signature, so the signing key
+// never has to be on the build machine. Sign it afterwards (docs/conf/README.md).
+if (project.hasProperty('conf.unsigned')) {
+    android.buildTypes.release.signingConfig = null
+}
+
 // app/build.gradle builds VCP_AUTHORITY from the upstream applicationId.
 // Recompute it from the real applicationId so it matches the manifest
 // (${applicationId}.vcp) and does not clash with an installed Round Sync.
