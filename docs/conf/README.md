@@ -1,4 +1,4 @@
-# AI 회의 싱크 (conf 판) — 안내
+# 회의 Sync (conf 판) — 안내
 
 Round Sync(GPLv3)를 바탕으로, 휴대폰 녹음 파일을 회의록 포털 계정 폴더로 올리는 용도에 맞춘 판입니다.
 원본 코드는 가능한 한 그대로 두고, 바꾼 것은 `conf` 빌드 종류(flavor)와 별도 파일에 모았습니다.
@@ -8,7 +8,7 @@ Round Sync(GPLv3)를 바탕으로, 휴대폰 녹음 파일을 회의록 포털 �
 
 | 항목 | 내용 | 위치 |
 |---|---|---|
-| 앱 이름·아이콘 | "AI 회의 싱크", 남색 아이콘(소리 막대 + 동기화 화살표) | `app/src/conf/res/` (아이콘 원본 `docs/conf/icon.svg`) |
+| 앱 이름·아이콘 | "회의 Sync", 남색 아이콘(소리 막대 + 동기화 화살표) | `app/src/conf/res/` (아이콘 원본 `docs/conf/icon.svg`) |
 | 패키지 ID | `kr.co.aiportal.confsync` (원본 Round Sync와 같이 설치 가능) | `app/conf.gradle` |
 | 한국어 | 원본 문자열 리소스 전체 번역(첫 실행 안내, 설명, 오류, 설정, 알림 포함). 휴대폰 언어가 한국어일 때 적용 | `app/src/conf/res/values-ko/strings.xml`, `values-ko/conf_strings.xml` |
 | 새 작업 기본값 | "복사: 휴대폰 → 저장소" (원본은 "동기화") | `app/conf.gradle`, `ConfDefaults.kt` |
